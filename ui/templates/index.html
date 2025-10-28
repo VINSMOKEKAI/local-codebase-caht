@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAG Chat System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Include Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="brand">🐘 <span>Green Elephant</span></div>
+            <nav class="top-actions">
+                <button id="collapseSidebar" title="Toggle files panel"><i class="fas fa-folder-open"></i></button>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Sidebar for file management -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2>📁 Files</h2>
+            </div>
+            <div class="upload-section">
+                <form id="uploadForm" enctype="multipart/form-data">
+                    <div class="file-drop-zone" id="dropZone">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Drag & Drop files here<br>or</p>
+                        <input type="file" id="fileInput" multiple hidden>
+                        <button type="button" class="browse-btn" onclick="document.getElementById('fileInput').click()">
+                            Browse Files
+                        </button>
+                    </div>
+                </form>
+                <div class="file-list" id="fileList">
+                    <!-- Files will be listed here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Main chat area -->
+        <div class="main-content">
+            <div class="chat-container">
+                <div class="chat-header">
+                    <h1>🤖 RAG Chat System</h1>
+                </div>
+                <div class="chat-messages" id="chatMessages">
+                    <!-- Messages will appear here -->
+                </div>
+                <div class="chat-input-container">
+                    <textarea 
+                        id="userInput" 
+                        placeholder="Type your message here..."
+                        rows="1"
+                        class="chat-input"
+                    ></textarea>
+                    <button id="sendBtn" class="send-button">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Information panel -->
+        <div class="info-panel">
+            <div class="info-header">
+                <h2>ℹ️ System Info</h2>
+            </div>
+            <div class="info-content">
+                <div class="status-card">
+                    <h3>Model Status</h3>
+                    <p id="modelStatus">✅ Active</p>
+                </div>
+                <div class="status-card">
+                    <h3>Documents Loaded</h3>
+                    <p id="docsCount">0 documents</p>
+                </div>
+                <div class="command-list">
+                    <h3>Available Commands</h3>
+                    <ul>
+                        <li>/clear - Clear chat history</li>
+                        <li>/history - Show chat history</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+flask
+werkzeug
+python-dotenv
+ollama
+faiss-cpu
+
+# LangChain ecosystem (core + community integrations)
+langchain
+langchain-core
+langchain-community
+langchain-ollama
+langchain-text-splitters
+langchain-groq
+
+# Utilities used by the project
+chainlit
+pydantic
